@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="data:,">
+
+    <title>FoodieHub | Discover Delicious Food</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+    <div th:replace="~{fragments/navbar :: navbar}"></div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <span class="hero-tag">✦ FOOD THAT MAKES YOU HAPPY</span>
+
+            <h1>
+                Your Favourite Flavours,
+                <span>One Table Away.</span>
+            </h1>
+
+            <p>
+                From comfort classics to exciting local discoveries,
+                find the perfect vegetarian meal and make every bite memorable.
+            </p>
+
+            <div class="hero-buttons">
+                <a th:href="@{/restaurants}" class="primary-btn">
+                    Explore Restaurants →
+                </a>
+
+                <a href="#about" class="secondary-btn">
+                    Discover More
+                </a>
+            </div>
+
+            <div class="hero-stats">
+                <div>
+                    <h2>50+</h2>
+                    <p>Restaurants</p>
+                </div>
+
+                <div>
+                    <h2>100+</h2>
+                    <p>Food Items</p>
+                </div>
+
+                <div>
+                    <h2>4.8★</h2>
+                    <p>Customer Rating</p>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="hero-image">
+
+            <div class="image-glow"></div>
+
+            <img id="heroFoodImage"
+                 src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=900&q=85"
+                 alt="Delicious vegetarian food"
+                 data-food-images="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&amp;fit=crop&amp;w=900&amp;q=85,https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&amp;fit=crop&amp;w=900&amp;q=85,https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&amp;fit=crop&amp;w=900&amp;q=85,https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&amp;fit=crop&amp;w=900&amp;q=85,https://images.unsplash.com/photo-1505253716362-afaea1d3d1af?auto=format&amp;fit=crop&amp;w=900&amp;q=85">
+
+            <div class="floating-card rating-card">
+                <span>⭐</span>
+                <div>
+                    <strong>4.8/5 Rating</strong>
+                    <small>Loved by customers</small>
+                </div>
+            </div>
+
+            <div class="floating-card delivery-card">
+                <span>🚀</span>
+                <div>
+                    <strong>Fast Delivery</strong>
+                    <small>Fresh at your doorstep</small>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Cuisine Discovery -->
+    <section class="cuisine-section" aria-labelledby="cuisine-heading">
+
+        <div class="section-heading">
+            <span>EXPLORE THE MENU</span>
+            <h2 id="cuisine-heading">A World of Flavours<span> Awaits</span></h2>
+            <p>Choose a cuisine and discover something delicious.</p>
+        </div>
+
+        <div class="cuisine-grid">
+
+            <a th:href="@{/restaurants(cuisine='South Indian')}" class="cuisine-card cuisine-south">
+                <span class="cuisine-icon">🥘</span>
+                <div>
+                    <strong>South Indian</strong>
+                    <small>Idli, dosa, uttapam & more</small>
+                </div>
+                <span class="cuisine-arrow">→</span>
+            </a>
+
+            <a th:href="@{/restaurants(cuisine='Indian')}" class="cuisine-card cuisine-indian">
+                <span class="cuisine-icon">🍛</span>
+                <div>
+                    <strong>Indian</strong>
+                    <small>Rich, fragrant favourites</small>
+                </div>
+                <span class="cuisine-arrow">→</span>
+            </a>
+
+            <a th:href="@{/restaurants(cuisine='Italian')}" class="cuisine-card cuisine-italian">
+                <span class="cuisine-icon">🍝</span>
+                <div>
+                    <strong>Italian</strong>
+                    <small>Pizza, pasta & indulgence</small>
+                </div>
+                <span class="cuisine-arrow">→</span>
+            </a>
+
+            <a th:href="@{/restaurants(cuisine='Healthy')}" class="cuisine-card cuisine-healthy">
+                <span class="cuisine-icon">🥑</span>
+                <div>
+                    <strong>Healthy</strong>
+                    <small>Fresh bowls & smoothies</small>
+                </div>
+                <span class="cuisine-arrow">→</span>
+            </a>
+
+        </div>
+    </section>
+
+    <!-- Best Food Options -->
+    <section class="food-options-section" aria-labelledby="food-options-heading">
+
+        <div class="food-options-header">
+            <h2 id="food-options-heading">Order our best food options</h2>
+
+            <div class="food-options-controls" aria-label="Food options carousel controls">
+                <button type="button" class="food-options-arrow" id="foodOptionsPrev" aria-label="Previous food options">←</button>
+                <button type="button" class="food-options-arrow" id="foodOptionsNext" aria-label="Next food options">→</button>
+            </div>
+        </div>
+
+        <div class="food-options-viewport" id="foodOptionsViewport">
+
+            <div class="food-options-grid">
+
+                <a th:href="@{/restaurants(cuisine='Indian')}" class="food-option">
+                    <span class="food-option-image">
+                        <img src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&amp;fit=crop&amp;w=500&amp;q=85"
+                             alt="North Indian food">
+                    </span>
+                    <strong>North Indian</strong>
+                </a>
+
+                <a th:href="@{/restaurants(cuisine='American')}" class="food-option">
+                    <span class="food-option-image">
+                        <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&amp;fit=crop&amp;w=500&amp;q=85"
+                             alt="Burger">
+                    </span>
+                    <strong>Burgers</strong>
+                </a>
+
+                <a th:href="@{/restaurants(cuisine='Italian')}" class="food-option">
+                    <span class="food-option-image">
+                        <img src="https://images.unsplash.com/photo-1571115177098-24ec42ed204d?auto=format&amp;fit=crop&amp;w=500&amp;q=85"
+                             alt="Chocolate cake">
+                    </span>
+                    <strong>Cakes</strong>
+                </a>
+
+                <a th:href="@{/restaurants(cuisine='Italian')}" class="food-option">
+                    <span class="food-option-image">
+                        <img src="https://images.unsplash.com/photo-1579751626657-72bc17010498?auto=format&amp;fit=crop&amp;w=500&amp;q=85"
+                             alt="Pizza">
+                    </span>
+                    <strong>Pizzas</strong>
+                </a>
+
+                <a th:href="@{/restaurants(cuisine='Indian')}" class="food-option">
+                    <span class="food-option-image">
+                        <img src="https://images.unsplash.com/photo-1624353365286-3f8d62daad51?auto=format&amp;fit=crop&amp;w=500&amp;q=85"
+                             alt="Chocolate dessert">
+                    </span>
+                    <strong>Dessert</strong>
+                </a>
+
+                <a th:href="@{/restaurants(cuisine='Indian')}" class="food-option">
+                    <span class="food-option-image">
+                        <img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&amp;fit=crop&amp;w=500&amp;q=85"
+                             alt="Momos">
+                    </span>
+                    <strong>Momos</strong>
+                </a>
+
+                <a th:href="@{/restaurants(cuisine='Biryani')}" class="food-option">
+                    <span class="food-option-image">
+                        <img src="https://images.unsplash.com/photo-1599043513900-ed6fe01d3833?auto=format&amp;fit=crop&amp;w=500&amp;q=85"
+                             alt="Biryani">
+                    </span>
+                    <strong>Biryani</strong>
+                </a>
+
+                <a th:href="@{/restaurants(cuisine='Indian')}" class="food-option">
+                    <span class="food-option-image">
+                        <img src="https://images.unsplash.com/photo-1601050690117-94f5f6fa8bd7?auto=format&amp;fit=crop&amp;w=500&amp;q=85"
+                             alt="Khichdi">
+                    </span>
+                    <strong>Khichdi</strong>
+                </a>
+
+                <a th:href="@{/restaurants(cuisine='South Indian')}" class="food-option">
+                    <span class="food-option-image">
+                        <img src="https://images.unsplash.com/photo-1668236543090-82eba5ee5976?auto=format&amp;fit=crop&amp;w=500&amp;q=85"
+                             alt="Dosa">
+                    </span>
+                    <strong>Dosa</strong>
+                </a>
+
+                <a th:href="@{/restaurants(cuisine='South Indian')}" class="food-option">
+                    <span class="food-option-image">
+                        <img src="https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&amp;fit=crop&amp;w=500&amp;q=85"
+                             alt="Idli">
+                    </span>
+                    <strong>Idli</strong>
+                </a>
+
+                <a th:href="@{/restaurants(cuisine='Chinese')}" class="food-option">
+                    <span class="food-option-image">
+                        <img src="https://images.unsplash.com/photo-1612929633738-8fe44f7ec841?auto=format&amp;fit=crop&amp;w=500&amp;q=85"
+                             alt="Noodles">
+                    </span>
+                    <strong>Noodles</strong>
+                </a>
+
+                <a th:href="@{/restaurants(cuisine='Indian')}" class="food-option">
+                    <span class="food-option-image">
+                        <img src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&amp;fit=crop&amp;w=500&amp;q=85"
+                             alt="Indian curry and flatbread">
+                    </span>
+                    <strong>Paratha</strong>
+                </a>
+
+                <!-- Updated Rasgulla Image -->
+                 <a th:href="@{/restaurants(cuisine='Indian')}" class="food-option">
+                        <span class="food-option-image">
+                            <img
+                                src="https://upload.wikimedia.org/wikipedia/commons/c/ce/Rassgulla.jpg"
+                                alt="Traditional Rasgulla"
+                                loading="lazy">
+                        </span>
+                        <strong>Rasgulla</strong>
+                </a>
+    
+                <a th:href="@{/restaurants(cuisine='Italian')}" class="food-option">
+                    <span class="food-option-image">
+                        <img src="https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&amp;fit=crop&amp;w=500&amp;q=85"
+                             alt="Pasta">
+                    </span>
+                    <strong>Pasta</strong>
+                </a>
+
+            </div>
+        </div>
+
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="about">
+
+        <div class="section-heading">
+            <span>WHY FOODIEHUB?</span>
+            <h2>Pure Vegetarian Dining,<span>Made Wonderful</span></h2>
+            <p>Discover trusted vegetarian restaurants, fresh meals and effortless ordering.</p>
+        </div>
+
+        <div class="feature-container">
+
+            <div class="feature-card">
+                <div class="feature-icon">🥗</div>
+                <h3>100% Vegetarian</h3>
+                <p>Explore satisfying vegetarian menus with fresh ingredients and trusted choices.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🍽️</div>
+                <h3>Curated Restaurants</h3>
+                <p>Browse Indian, Italian, Chinese, South Indian and healthy dining options.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🛒</div>
+                <h3>Simple Ordering</h3>
+                <p>Add favourites to your cart and place your complete order in a few clicks.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">📦</div>
+                <h3>Track Every Order</h3>
+                <p>Follow your order from placement to preparation and delivery updates.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Delivery Cities Section -->
+    <section class="delivery-cities" aria-labelledby="delivery-cities-heading">
+
+        <div class="delivery-cities-inner">
+
+            <h2 id="delivery-cities-heading">Cities with food delivery</h2>
+
+            <div class="city-grid">
+
+                <a th:href="@{/restaurants(city='Bengaluru')}" class="city-link">Order food online in Bengaluru</a>
+
+                <a th:href="@{/restaurants(city='Mumbai')}" class="city-link">Order food online in Mumbai</a>
+
+                <a th:href="@{/restaurants(city='Pune')}" class="city-link">Order food online in Pune</a>
+
+                <a th:href="@{/restaurants(city='Chennai')}" class="city-link">Order food online in Chennai</a>
+
+                <a th:href="@{/restaurants(city='Hyderabad')}" class="city-link">Order food online in Hyderabad</a>
+
+                <a th:href="@{/restaurants(city='Indore')}" class="city-link">Order food online in Indore</a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Footer -->
+    <div th:replace="~{fragments/footer :: footer}"></div>
+
+    <!-- Food Options Carousel -->
+    <script>
+
+        (() => {
+
+            const viewport = document.getElementById("foodOptionsViewport");
+
+            const previous = document.getElementById("foodOptionsPrev");
+
+            const next = document.getElementById("foodOptionsNext");
+
+            if (!viewport || !previous || !next) return;
+
+            previous.addEventListener("click", () => {
+
+                viewport.scrollBy({
+                    left: -348,
+                    behavior: "smooth"
+                });
+
+            });
+
+            next.addEventListener("click", () => {
+
+                viewport.scrollBy({
+                    left: 348,
+                    behavior: "smooth"
+                });
+
+            });
+
+        })();
+
+    </script>
+
+    <!-- Hero Image Slider -->
+    <script>
+
+        (() => {
+
+            const image = document.getElementById("heroFoodImage");
+
+            if (!image) return;
+
+            const imageUrls = image.dataset.foodImages
+                .split(",")
+                .map(url => url.trim())
+                .filter(Boolean)
+                .slice(0, 5);
+
+            if (imageUrls.length === 0) return;
+
+            imageUrls.forEach(url => {
+
+                const preload = new Image();
+
+                preload.src = url;
+
+            });
+
+            let currentIndex = 0;
+
+            window.setInterval(() => {
+
+                currentIndex = (currentIndex + 1) % imageUrls.length;
+
+                image.classList.add("changing");
+
+                window.setTimeout(() => {
+
+                    image.src = imageUrls[currentIndex];
+
+                    image.classList.remove("changing");
+
+                }, 450);
+
+            }, 3000);
+
+        })();
+
+    </script>
+
+</body>
+
+</html>

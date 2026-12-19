@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Cart | FoodieHub</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap"
+          rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #fffaf6;
+            font-family: 'DM Sans', sans-serif;
+            color: #262626;
+        }
+
+        .cart-hero {
+            padding: 75px 8%;
+            background: linear-gradient(120deg, #fff0e8, #fff8ed);
+            text-align: center;
+            animation: fadeUp 0.8s ease;
+        }
+
+        .cart-hero span {
+            color: #ff6b35;
+            font-weight: 800;
+            letter-spacing: 3px;
+            font-size: 12px;
+        }
+
+        .cart-hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 48px;
+            margin: 12px 0;
+        }
+
+        .cart-container {
+            max-width: 1150px;
+            margin: 60px auto;
+            padding: 0 25px;
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 30px;
+        }
+
+        .cart-items {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+            background: white;
+            padding: 25px;
+            border-radius: 18px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.05);
+            animation: fadeUp 0.6s ease both;
+            transition: 0.3s;
+        }
+
+        .cart-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.09);
+        }
+
+        .item-info h3 {
+            margin: 0 0 8px;
+            font-size: 19px;
+        }
+
+        .item-info p {
+            color: #777;
+            margin: 6px 0;
+        }
+
+        .item-price {
+            color: #ff6b35;
+            font-weight: 800;
+            margin-top: 10px;
+        }
+
+        .quantity-form {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .quantity-form input {
+            width: 65px;
+            padding: 10px;
+            border: 1px solid #eee;
+            border-radius: 8px;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            font-family: inherit;
+            transition: 0.3s;
+        }
+
+        .update-btn {
+            background: #262626;
+            color: white;
+            padding: 10px 14px;
+            border-radius: 8px;
+        }
+
+        .update-btn:hover {
+            background: #ff6b35;
+        }
+
+        .remove-btn {
+            background: #fff0ed;
+            color: #df4935;
+            padding: 10px 14px;
+            border-radius: 8px;
+        }
+
+        .remove-btn:hover {
+            background: #df4935;
+            color: white;
+        }
+
+        .summary-card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            height: fit-content;
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.06);
+            position: sticky;
+            top: 30px;
+        }
+
+        .summary-card h2 {
+            font-family: 'Playfair Display', serif;
+            margin-top: 0;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin: 20px 0;
+            color: #666;
+        }
+
+        .summary-total {
+            border-top: 1px solid #eee;
+            padding-top: 20px;
+            font-size: 21px;
+            font-weight: 800;
+            color: #262626;
+        }
+
+        .checkout-btn {
+            display: block;
+            text-align: center;
+            background: #ff6b35;
+            color: white;
+            text-decoration: none;
+            padding: 16px;
+            border-radius: 12px;
+            font-weight: 800;
+            transition: 0.3s;
+        }
+
+        .checkout-btn:hover {
+            background: #e94f1d;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255, 107, 53, 0.3);
+        }
+
+        .empty-cart {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 80px 20px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.05);
+            animation: fadeUp 0.7s ease;
+        }
+
+        .empty-cart h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+        }
+
+        .empty-cart p {
+            color: #777;
+        }
+
+        .empty-cart a {
+            display: inline-block;
+            margin-top: 15px;
+            background: #ff6b35;
+            color: white;
+            padding: 14px 25px;
+            border-radius: 10px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .empty-cart a:hover {
+            background: #e94f1d;
+            transform: translateY(-3px);
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media(max-width: 850px) {
+            .cart-container {
+                grid-template-columns: 1fr;
+            }
+
+            .summary-card {
+                position: static;
+            }
+
+            .cart-hero h1 {
+                font-size: 35px;
+            }
+        }
+
+        @media(max-width: 500px) {
+            .cart-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .quantity-form {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <div th:replace="~{fragments/navbar :: navbar}"></div>
+
+    <!-- Hero -->
+    <section class="cart-hero">
+
+        <span>YOUR FOOD SELECTION</span>
+
+        <h1>My Shopping Cart 🛒</h1>
+
+        <p>Your favourite food is just one step away.</p>
+
+    </section>
+
+    <main class="cart-container">
+
+        <div th:if="${param.error}"
+             style="grid-column:1 / -1;padding:15px 20px;border-radius:12px;background:#ffe8e5;color:#c0392b;font-weight:700;border:1px solid #f6c2bc;">
+            Unable to update cart. Note that you can only order from one restaurant at a time and items must be available.
+        </div>
+
+        <!-- Empty Cart -->
+        <div class="empty-cart"
+             th:if="${#lists.isEmpty(cart.items)}">
+
+            <h2>Your Cart Is Feeling Lonely!</h2>
+
+            <p>Discover delicious meals and add something tasty.</p>
+
+            <a th:href="@{/restaurants}">
+                Explore Restaurants →
+            </a>
+
+        </div>
+
+        <!-- Cart Items -->
+        <section class="cart-items"
+                 th:if="${not #lists.isEmpty(cart.items)}">
+
+            <div class="cart-item"
+                 th:each="item : ${cart.items}">
+
+                <div class="item-info">
+
+                    <h3 th:text="${item.food.name}">
+                        Food Name
+                    </h3>
+
+                    <p th:text="${item.food.restaurant.name}">
+                        Restaurant Name
+                    </p>
+
+                    <div class="item-price">
+                        ₹<span th:text="${item.price}">0</span>
+                    </div>
+
+                    <p>
+                        Subtotal:
+                        ₹<strong th:text="${item.price * item.quantity}">0</strong>
+                    </p>
+
+                </div>
+
+                <!-- Update Quantity -->
+                <form class="quantity-form"
+                      th:action="@{/cart/update/{foodId}(foodId=${item.food.id})}"
+                      method="post">
+
+                    <input type="hidden"
+                           th:name="${_csrf.parameterName}"
+                           th:value="${_csrf.token}">
+
+                    <input type="number"
+                           name="quantity"
+                           min="1"
+                           th:value="${item.quantity}"
+                           required>
+
+                    <button class="update-btn" type="submit">
+                        Update
+                    </button>
+
+                </form>
+
+                <!-- Remove Item -->
+                <form th:action="@{/cart/remove/{foodId}(foodId=${item.food.id})}"
+                      method="post">
+
+                    <input type="hidden"
+                           th:name="${_csrf.parameterName}"
+                           th:value="${_csrf.token}">
+
+                    <button class="remove-btn" type="submit">
+                        Remove ✕
+                    </button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+        <!-- Order Summary -->
+        <aside class="summary-card"
+               th:if="${not #lists.isEmpty(cart.items)}">
+
+            <h2>Order Summary</h2>
+
+            <div class="summary-row">
+
+                <span>Total Items</span>
+
+                <strong th:text="${#lists.size(cart.items)}">
+                    0
+                </strong>
+
+            </div>
+
+            <div class="summary-row">
+
+                <span>Delivery Fee</span>
+
+                <strong>₹0</strong>
+
+            </div>
+
+            <div class="summary-row summary-total">
+
+                <span>Total</span>
+
+                <strong>
+                    ₹<span th:text="${total}">0</span>
+                </strong>
+
+            </div>
+
+            <a th:href="@{/checkout}" class="checkout-btn">
+                Proceed to Checkout →
+            </a>
+
+        </aside>
+
+    </main>
+
+    <!-- Footer -->
+    <div th:replace="~{fragments/footer :: footer}"></div>
+
+</body>
+</html> 
+

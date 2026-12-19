@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | FoodieHub</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/dashboard.css}">
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+<main class="dashboard-page">
+    <section class="dashboard-header">
+        <div>
+            <p class="eyebrow">Administration</p>
+            <h1>Admin Dashboard</h1>
+            <p>Manage users, restaurants, food items, and customer orders.</p>
+        </div>
+        <a th:href="@{/admin/users}" class="primary-action">Manage Users</a>
+    </section>
+
+    <section class="stats-grid">
+        <article class="stat-card">
+            <span>Users</span>
+            <strong th:text="${dashboard.totalUsers}">0</strong>
+        </article>
+        <article class="stat-card">
+            <span>Restaurants</span>
+            <strong th:text="${dashboard.totalRestaurants}">0</strong>
+        </article>
+        <article class="stat-card">
+            <span>Food Items</span>
+            <strong th:text="${dashboard.totalFoodItems}">0</strong>
+        </article>
+        <article class="stat-card">
+            <span>Orders</span>
+            <strong th:text="${dashboard.totalOrders}">0</strong>
+        </article>
+    </section>
+
+    <section class="dashboard-grid">
+        <article class="dashboard-panel">
+            <h2>Quick Actions</h2>
+            <div class="quick-actions">
+                <a th:href="@{/admin/users}">View and manage users</a>
+                <a th:href="@{/restaurants}">View restaurants</a>
+                <a th:href="@{/owner/dashboard}">Open owner tools</a>
+            </div>
+        </article>
+    </section>
+</main>
+<div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>

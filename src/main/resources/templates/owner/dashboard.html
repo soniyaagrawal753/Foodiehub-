@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Owner Dashboard | FoodieHub</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/dashboard.css}">
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+<main class="dashboard-page">
+    <section class="dashboard-header">
+        <div>
+            <p class="eyebrow">Restaurant Management</p>
+            <h1>Owner Dashboard</h1>
+            <p>Welcome back. Manage restaurants, menus, revenue, and live orders.</p>
+        </div>
+        <a th:href="@{/owner/restaurant/new}" class="primary-action">+ Add Restaurant</a>
+    </section>
+
+    <div th:if="${param.saved}" class="alert-banner success">Restaurant saved successfully.</div>
+    <div th:if="${param.foodSaved}" class="alert-banner success">Food item saved successfully.</div>
+    <div th:if="${param.error}" class="alert-banner error">Unable to complete that action. Please check your details and try again.</div>
+
+    <section class="stats-grid">
+        <article class="stat-card">
+            <span class="stat-icon">🏪</span>
+            <span>Restaurants</span>
+            <strong th:text="${totalRestaurants}">0</strong>
+        </article>
+        <article class="stat-card">
+            <span class="stat-icon">🍽️</span>
+            <span>Food Items</span>
+            <strong th:text="${totalFoods}">0</strong>
+        </article>
+        <article class="stat-card">
+            <span class="stat-icon">🧾</span>
+            <span>Active Orders</span>
+            <strong th:text="${activeOrders}">0</strong>
+        </article>
+        <article class="stat-card revenue-card">
+            <span class="stat-icon">₹</span>
+            <span>Delivered Revenue</span>
+            <strong>₹<span th:text="${#numbers.formatDecimal(revenue, 1, 2)}">0.00</span></strong>
+        </article>
+        <article class="stat-card">
+            <span class="stat-icon">📦</span>
+            <span>Total Orders</span>
+            <strong th:text="${totalOrders}">0</strong>
+        </article>
+    </section>
+
+    <section class="dashboard-grid">
+        <article class="dashboard-panel">
+            <h2>Quick Actions</h2>
+            <div class="quick-actions">
+                <a th:href="@{/owner/restaurant/new}">
+                    <span>➕</span><div><strong>Create Restaurant</strong><small>Open a new outlet</small></div><b>→</b>
+                </a>
+                <a th:href="@{/owner/food/new}">
+                    <span>🍴</span><div><strong>Add Food Item</strong><small>Grow your menu</small></div><b>→</b>
+                </a>
+                <a th:href="@{/owner/orders}">
+                    <span>📋</span><div><strong>Manage Orders</strong><small>Update order status</small></div><b>→</b>
+                </a>
+            </div>
+        </article>
+
+        <article class="dashboard-panel">
+            <h2>My Restaurants</h2>
+            <div th:if="${#lists.isEmpty(restaurants)}" class="empty-panel">
+                No restaurants yet. Add one to start building a menu.
+            </div>
+            <div th:each="restaurant : ${restaurants}" class="restaurant-row">
+                <div>
+                    <strong th:text="${restaurant.name}">Restaurant</strong>
+                    <small th:text="${restaurant.cuisineType}">Cuisine</small>
+                </div>
+                <span class="open-badge"
+                      th:classappend="${restaurant.open} ? ' open' : ' closed'"
+                      th:text="${restaurant.open} ? 'OPEN' : 'CLOSED'">OPEN</span>
+                <div class="row-actions">
+                    <a th:href="@{/owner/restaurant/edit/{id}(id=${restaurant.id})}">Edit</a>
+                    <a th:href="@{/owner/food/new(restaurantId=${restaurant.id})}">Add Food</a>
+                </div>
+            </div>
+        </article>
+
+        <article class="dashboard-panel recent-orders-panel">
+            <div class="panel-heading">
+                <h2>Recent Orders</h2>
+                <a th:href="@{/owner/orders}">View all</a>
+            </div>
+            <div th:if="${#lists.isEmpty(recentOrders)}" class="empty-panel">
+                New orders will appear here.
+            </div>
+            <div th:each="order : ${recentOrders}" class="recent-order-row">
+                <div>
+                    <strong th:text="'Order #' + ${order.id}">Order #1</strong>
+                    <small th:text="${order.user != null} ? ${order.user.name} : 'Customer'">Customer</small>
+                </div>
+                <strong th:text="'₹' + ${#numbers.formatDecimal(order.totalAmount, 1, 2)}">₹0.00</strong>
+                <span class="status-badge" th:text="${order.status}">PLACED</span>
+            </div>
+        </article>
+    </section>
+</main>
+<div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>

@@ -1,0 +1,169 @@
+<footer class="footer" th:fragment="footer"
+        xmlns:th="http://www.thymeleaf.org"
+        xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+    <style>
+        .footer {
+            width: 100%;
+            margin: 0;
+            margin-top: auto;
+            padding: 40px 7% 24px;
+            background: #202020;
+            color: #fff;
+            text-align: left;
+            box-sizing: border-box;
+        }
+
+        .footer-content {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding-bottom: 28px;
+            display: grid;
+            grid-template-columns: minmax(280px, 1.5fr) minmax(250px, 1fr) minmax(180px, .8fr);
+            row-gap: 28px;
+            column-gap: 48px;
+            align-items: start;
+        }
+
+        .footer-brand h2 {
+            margin: 0 0 10px;
+            font-size: 26px;
+        }
+
+        .footer-brand h2 span {
+            color: #ff914d;
+        }
+
+        .footer-brand p {
+            max-width: 330px;
+            margin: 0;
+            color: #aaa;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .footer-links,
+        .footer-contact {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .footer-links h3,
+        .footer-contact h3 {
+            margin: 0 0 4px;
+            color: #ff914d;
+            font-size: 14px;
+        }
+
+        .footer-link-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(110px, 1fr));
+            column-gap: 24px;
+            row-gap: 10px;
+            align-items: start;
+        }
+
+        .footer-links a {
+            color: #aaa;
+            font-size: 13px;
+            text-decoration: none;
+        }
+
+        .footer-links a:hover {
+            color: #ff914d;
+        }
+
+        .footer-contact p {
+            margin: 0;
+            color: #aaa;
+            font-size: 13px;
+            display: flex;
+            align-items: flex-start;
+            line-height: 1.5;
+        }
+
+        .footer-contact p span {
+            display: inline-block;
+            width: 24px;
+        }
+
+        .footer-bottom {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding-top: 18px;
+            border-top: 1px solid #383838;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            color: #888;
+            font-size: 12px;
+        }
+
+        .footer-bottom p {
+            margin: 0;
+        }
+
+        @media(max-width:650px) {
+            .footer {
+                padding: 34px 20px 22px;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 26px;
+                padding-bottom: 24px;
+            }
+
+            .footer-link-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                column-gap: 16px;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+
+    <div class="footer-content">
+
+        <div class="footer-brand">
+            <h2>🍽 Foodie<span>Hub.</span></h2>
+            <p>
+                Discover great restaurants, order your favorites,
+                and enjoy every bite with FoodieHub.
+            </p>
+        </div>
+
+        <div class="footer-links">
+            <h3>Quick Links</h3>
+            <div class="footer-link-grid">
+                <a th:href="@{/}">Home</a>
+                <a sec:authorize="isAuthenticated()" th:href="@{/restaurants}">Restaurants</a>
+                <a sec:authorize="hasRole('CUSTOMER')" th:href="@{/cart}">My Cart</a>
+                <a sec:authorize="hasRole('CUSTOMER')" th:href="@{/my-orders}">My Orders</a>
+                <a sec:authorize="hasRole('RESTAURANT_OWNER')" th:href="@{/owner/dashboard}">Owner Dashboard</a>
+                <a sec:authorize="hasRole('ADMIN')" th:href="@{/admin/dashboard}">Admin Dashboard</a>
+                <a sec:authorize="isAuthenticated()" th:href="@{/profile}">My Profile</a>
+                <a sec:authorize="isAnonymous()" th:href="@{/login}">Login</a>
+                <a sec:authorize="isAnonymous()" th:href="@{/register}">Register</a>
+            </div>
+        </div>
+
+        <div class="footer-contact">
+            <h3>Get In Touch</h3>
+            <p><span>📍</span> India</p>
+            <p><span>🍽</span> Discover. Order. Enjoy.</p>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2026 FoodieHub. All rights reserved.</p>
+        <p>Made with ❤️ for food lovers.</p>
+    </div>
+
+</footer>

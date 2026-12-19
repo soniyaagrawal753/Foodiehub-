@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Details | FoodieHub</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <style>
+        body {
+            background: #fffaf6;
+        }
+
+        .details-hero {
+            padding: 55px 8% 105px;
+            background:
+                radial-gradient(circle at 82% 20%, rgba(255,200,87,.20), transparent 24%),
+                linear-gradient(120deg, #fff0e8, #fff8ed);
+        }
+
+        .hero-inner {
+            max-width: 1060px;
+            margin: auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 30px;
+        }
+
+        .hero-kicker {
+            color: #ff6b35;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 3px;
+        }
+
+        .details-hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 43px;
+            margin: 8px 0;
+        }
+
+        .details-hero p {
+            color: #777;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 11px 16px;
+            border: 1px solid #f3d9cb;
+            border-radius: 10px;
+            background: rgba(255,255,255,.75);
+            color: #7a5543;
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        .details-container {
+            max-width: 1060px;
+            margin: -58px auto 75px;
+            padding: 0 25px;
+        }
+
+        .details-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 330px;
+            gap: 22px;
+            align-items: start;
+        }
+
+        .details-card {
+            background: white;
+            border: 1px solid #f0e6de;
+            border-radius: 22px;
+            box-shadow: 0 16px 48px rgba(70,42,28,.08);
+        }
+
+        .main-card {
+            overflow: hidden;
+        }
+
+        .restaurant-banner {
+            height: 155px;
+            position: relative;
+            background:
+                linear-gradient(90deg, rgba(35,25,20,.78), rgba(35,25,20,.12)),
+                url('https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=1200&q=85') center/cover;
+        }
+
+        .restaurant-banner.has-image {
+            background:
+                linear-gradient(90deg, rgba(35,25,20,.78), rgba(35,25,20,.12)),
+                var(--restaurant-image) center/cover;
+        }
+
+        .banner-content {
+            position: absolute;
+            left: 28px;
+            bottom: 24px;
+            color: white;
+        }
+
+        .banner-content span {
+            font-size: 12px;
+            letter-spacing: 1.5px;
+            opacity: .82;
+        }
+
+        .banner-content h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            margin-top: 5px;
+        }
+
+        .card-section {
+            padding: 26px 28px;
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .section-heading h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 21px;
+        }
+
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 8px 12px;
+            border-radius: 30px;
+            background: #fff3e3;
+            color: #bd6822;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .status-pill.delivered {
+            background: #eaf7ef;
+            color: #278750;
+        }
+
+        .status-pill.cancelled {
+            background: #fdeaea;
+            color: #bd4a4a;
+        }
+
+        .status-pill::before {
+            content: "";
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: currentColor;
+        }
+
+        .order-meta {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .meta-box {
+            padding: 15px;
+            border-radius: 14px;
+            background: #fffaf7;
+            border: 1px solid #f4ece5;
+        }
+
+        .meta-box span {
+            display: block;
+            color: #9a918c;
+            font-size: 12px;
+            margin-bottom: 6px;
+        }
+
+        .meta-box strong {
+            font-size: 14px;
+        }
+
+        .items-section {
+            border-top: 1px solid #f1ebe6;
+        }
+
+        .food-item {
+            display: grid;
+            grid-template-columns: 68px minmax(0, 1fr) auto;
+            align-items: center;
+            gap: 14px;
+            padding: 14px 0;
+            border-bottom: 1px solid #f2ece7;
+        }
+
+        .food-item:last-child {
+            border-bottom: none;
+        }
+
+        .food-thumb {
+            width: 68px;
+            height: 68px;
+            object-fit: cover;
+            border-radius: 14px;
+            background: #fff0e8;
+        }
+
+        .food-fallback {
+            width: 68px;
+            height: 68px;
+            display: grid;
+            place-items: center;
+            border-radius: 14px;
+            background: #fff0e8;
+            font-size: 28px;
+        }
+
+        .food-info h3 {
+            font-size: 15px;
+            margin-bottom: 5px;
+        }
+
+        .food-info p {
+            color: #948a84;
+            font-size: 12px;
+        }
+
+        .food-price {
+            color: #ff6b35;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        .receipt-card {
+            position: sticky;
+            top: 105px;
+            padding: 24px;
+        }
+
+        .receipt-card h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 21px;
+            margin-bottom: 18px;
+        }
+
+        .status-track {
+            display: grid;
+            gap: 0;
+            margin-bottom: 22px;
+        }
+
+        .track-step {
+            display: grid;
+            grid-template-columns: 22px 1fr;
+            gap: 10px;
+            min-height: 48px;
+            color: #aaa29d;
+        }
+
+        .track-dot {
+            width: 12px;
+            height: 12px;
+            margin: 2px auto 0;
+            border-radius: 50%;
+            background: #ddd5ce;
+            box-shadow: 0 0 0 5px #f7f3ef;
+        }
+
+        .track-step.active,
+        .track-step.complete {
+            color: #3d3733;
+            font-weight: 700;
+        }
+
+        .track-step.complete .track-dot,
+        .track-step.active .track-dot {
+            background: #ff6b35;
+            box-shadow: 0 0 0 5px #fff0e8;
+        }
+
+        .track-step:not(:last-child)::after {
+            content: "";
+            grid-column: 1;
+            width: 2px;
+            height: 38px;
+            margin-left: 10px;
+            margin-top: -28px;
+            background: #eee7e1;
+        }
+
+        .track-step.complete:not(:last-child)::after {
+            background: #ffc7b0;
+        }
+
+        .receipt-row,
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+        }
+
+        .receipt-row {
+            color: #948a84;
+            font-size: 13px;
+            padding: 8px 0;
+        }
+
+        .total-row {
+            margin-top: 12px;
+            padding-top: 16px;
+            border-top: 1px dashed #ddd2ca;
+            font-size: 20px;
+            font-weight: 800;
+        }
+
+        .total-row span:last-child {
+            color: #ff6b35;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(18px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media(max-width: 850px) {
+            .details-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .receipt-card {
+                position: static;
+            }
+        }
+
+        @media(max-width: 600px) {
+            .details-hero {
+                padding: 42px 20px 85px;
+            }
+
+            .hero-inner {
+                align-items: flex-start;
+            }
+
+            .back-link {
+                padding: 9px;
+                font-size: 0;
+            }
+
+            .back-link::first-letter {
+                font-size: 16px;
+            }
+
+            .details-hero h1 {
+                font-size: 34px;
+            }
+
+            .details-container {
+                padding: 0 14px;
+            }
+
+            .restaurant-banner {
+                height: 130px;
+            }
+
+            .card-section {
+                padding: 22px 18px;
+            }
+
+            .order-meta {
+                grid-template-columns: 1fr;
+            }
+
+            .food-item {
+                grid-template-columns: 58px minmax(0, 1fr) auto;
+            }
+
+            .food-thumb,
+            .food-fallback {
+                width: 58px;
+                height: 58px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<section class="details-hero">
+    <div class="hero-inner">
+        <div>
+            <span class="hero-kicker">YOUR ORDER SUMMARY</span>
+            <h1>Order Details</h1>
+            <p>Thank you for ordering with FoodieHub.</p>
+        </div>
+        <a th:href="@{/my-orders}" class="back-link">← <span>My Orders</span></a>
+    </div>
+</section>
+
+<main class="details-container">
+    <div th:if="${param.placed}"
+         style="margin-bottom:20px;padding:15px 20px;border-radius:14px;background:#eaf7ef;color:#168443;font-weight:700;border:1px solid #bfead0;">
+        Order placed successfully! You can track its progress below.
+    </div>
+    <div class="details-layout">
+        <section class="details-card main-card">
+            <div class="restaurant-banner"
+                 th:classappend="${order.restaurant != null and !#strings.isEmpty(order.restaurant.imageUrl) ? 'has-image' : ''}"
+                 th:style="${order.restaurant != null and !#strings.isEmpty(order.restaurant.imageUrl)
+                            ? ' --restaurant-image:url(' + order.restaurant.imageUrl + ')'
+                            : ''}">
+                <div class="banner-content">
+                    <span>ORDER FROM</span>
+                    <h2 th:text="${order.restaurant != null ? order.restaurant.name : 'Restaurant unavailable'}">Restaurant Name</h2>
+                </div>
+            </div>
+
+            <div class="card-section">
+                <div class="section-heading">
+                    <h2>Order Information</h2>
+                    <span class="status-pill"
+                          th:classappend="${#strings.toLowerCase(order.status) == 'delivered' ? ' delivered' :
+                                           (#strings.toLowerCase(order.status) == 'cancelled' ? ' cancelled' : '')}"
+                          th:text="${#strings.replace(order.status, '_', ' ')}">PLACED</span>
+                </div>
+
+                <div class="order-meta">
+                    <div class="meta-box">
+                        <span>Order ID</span>
+                        <strong th:text="'#' + ${order.id}">#1</strong>
+                    </div>
+                    <div class="meta-box">
+                        <span>Order Date</span>
+                        <strong th:text="${#temporals.format(order.orderDate, 'dd MMM yyyy, hh:mm a')}">Date</strong>
+                    </div>
+                    <div class="meta-box">
+                        <span>Customer</span>
+                        <strong th:text="${order.user != null ? order.user.name : 'Customer'}">Customer</strong>
+                    </div>
+                    <div class="meta-box">
+                        <span>Restaurant</span>
+                        <strong th:text="${order.restaurant != null ? order.restaurant.name : 'Unavailable'}">Restaurant</strong>
+                    </div>
+                    <div class="meta-box">
+                        <span>Payment Method</span>
+                        <strong th:text="${order.paymentMethod != null and order.paymentMethod.name() == 'ONLINE' ? 'Online Payment' : 'Cash on Delivery'}">Cash on Delivery</strong>
+                    </div>
+                    <div class="meta-box">
+                        <span>Payment Status</span>
+                        <strong th:text="${order.paymentStatus != null ? order.paymentStatus : 'PENDING'}"
+                                th:style="${order.paymentStatus != null and order.paymentStatus.name() == 'PAID' ? 'color:#168443;' : 'color:#d86f21;'}">PENDING</strong>
+                        <small th:if="${order.paymentId != null}"
+                               th:text="'Ref: ' + ${order.paymentId}"
+                               style="display:block;color:#9a918c;font-size:11px;margin-top:3px;"></small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-section items-section">
+                <div class="section-heading">
+                    <h2>Ordered Items</h2>
+                </div>
+
+                <div class="food-item" th:each="item : ${order.items}">
+                    <img class="food-thumb"
+                         th:if="${item.food != null and !#strings.isEmpty(item.food.imageUrl)}"
+                         th:src="${item.food.imageUrl}"
+                         th:alt="${item.food.name}"
+                         onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+                    <div class="food-fallback"
+                         th:if="${item.food != null and !#strings.isEmpty(item.food.imageUrl)}"
+                         style="display:none">🍽️</div>
+                    <div class="food-fallback"
+                         th:unless="${item.food != null and !#strings.isEmpty(item.food.imageUrl)}"
+                         aria-hidden="true">🍽️</div>
+
+                    <div class="food-info">
+                        <h3 th:text="${item.food != null ? item.food.name : 'Food item'}">Food Name</h3>
+                        <p>Quantity: <strong th:text="${item.quantity}">1</strong> · ₹<span th:text="${#numbers.formatDecimal(item.price, 1, 2)}">0.00</span></p>
+                    </div>
+
+                    <div class="food-price">₹<span th:text="${#numbers.formatDecimal(item.price * item.quantity, 1, 2)}">0.00</span></div>
+                </div>
+            </div>
+        </section>
+
+        <aside class="details-card receipt-card">
+            <h2>Order Status</h2>
+            <div class="status-track"
+                 th:if="${order.status != T(com.example.foodiehub.enums.OrderStatus).CANCELLED}">
+                <div class="track-step complete"><span class="track-dot"></span><span>Order placed</span></div>
+                <div class="track-step"
+                     th:classappend="${order.status == T(com.example.foodiehub.enums.OrderStatus).CONFIRMED
+                                      or order.status == T(com.example.foodiehub.enums.OrderStatus).PREPARING
+                                      or order.status == T(com.example.foodiehub.enums.OrderStatus).OUT_FOR_DELIVERY
+                                      or order.status == T(com.example.foodiehub.enums.OrderStatus).DELIVERED ? ' complete' :
+                                      (order.status == T(com.example.foodiehub.enums.OrderStatus).PLACED ? ' active' : '')}">
+                    <span class="track-dot"></span><span>Confirmed</span>
+                </div>
+                <div class="track-step"
+                     th:classappend="${order.status == T(com.example.foodiehub.enums.OrderStatus).PREPARING
+                                      or order.status == T(com.example.foodiehub.enums.OrderStatus).OUT_FOR_DELIVERY
+                                      or order.status == T(com.example.foodiehub.enums.OrderStatus).DELIVERED ? ' complete' :
+                                      (order.status == T(com.example.foodiehub.enums.OrderStatus).CONFIRMED ? ' active' : '')}">
+                    <span class="track-dot"></span><span>Preparing</span>
+                </div>
+                <div class="track-step"
+                     th:classappend="${order.status == T(com.example.foodiehub.enums.OrderStatus).OUT_FOR_DELIVERY
+                                      or order.status == T(com.example.foodiehub.enums.OrderStatus).DELIVERED ? ' complete' :
+                                      (order.status == T(com.example.foodiehub.enums.OrderStatus).PREPARING ? ' active' : '')}">
+                    <span class="track-dot"></span><span>Out for delivery</span>
+                </div>
+                <div class="track-step"
+                     th:classappend="${order.status == T(com.example.foodiehub.enums.OrderStatus).DELIVERED ? ' active complete' :
+                                      (order.status == T(com.example.foodiehub.enums.OrderStatus).OUT_FOR_DELIVERY ? ' active' : '')}">
+                    <span class="track-dot"></span><span>Delivered</span>
+                </div>
+            </div>
+            <div class="status-track"
+                 th:if="${order.status == T(com.example.foodiehub.enums.OrderStatus).CANCELLED}">
+                <div class="track-step complete"><span class="track-dot"></span><span>Order placed</span></div>
+                <div class="track-step active"><span class="track-dot" style="background:#bd4a4a;box-shadow:0 0 0 5px #fdeaea;"></span><span style="color:#bd4a4a;">Order cancelled</span></div>
+            </div>
+
+            <div class="receipt-row">
+                <span>Subtotal</span>
+                <strong th:text="'₹' + ${#numbers.formatDecimal(order.totalAmount, 1, 2)}">₹0.00</strong>
+            </div>
+            <div class="receipt-row">
+                <span>Delivery</span>
+                <strong>Free</strong>
+            </div>
+            <div class="total-row">
+                <span>Total</span>
+                <span th:text="'₹' + ${#numbers.formatDecimal(order.totalAmount, 1, 2)}">₹0.00</span>
+            </div>
+
+            <div th:if="${whatsappNotifications != null and !#lists.isEmpty(whatsappNotifications)}"
+                 style="margin-top:20px;padding-top:16px;border-top:1px solid #f1ebe6;">
+                <h3 style="font-size:14px;margin-bottom:10px;color:#262626;">WhatsApp Updates</h3>
+                <div th:each="wn : ${whatsappNotifications}"
+                     style="padding:10px 12px;border-radius:10px;background:#fffaf7;border:1px solid #f2e8e0;margin-bottom:8px;font-size:12px;">
+                    <div style="display:flex;justify-content:space-between;gap:8px;font-weight:700;">
+                        <span th:text="${#strings.replace(wn.notificationType, '_', ' ')}">ORDER PLACED</span>
+                        <span th:text="${wn.deliveryStatus}"
+                              th:style="${wn.deliveryStatus.name() == 'FAILED' ? 'color:#c0392b;' : (wn.deliveryStatus.name() == 'SKIPPED' ? 'color:#b7791f;' : 'color:#168443;')}">SENT</span>
+                    </div>
+                    <div style="color:#888;margin-top:4px;"
+                         th:text="'To: +' + ${wn.phoneNumber}">To: +91...</div>
+                    <div th:if="${wn.errorMessage != null}"
+                         th:text="${wn.errorMessage}"
+                         style="color:#c0392b;margin-top:5px;overflow-wrap:anywhere;"></div>
+                </div>
+            </div>
+        </aside>
+    </div>
+</main>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>

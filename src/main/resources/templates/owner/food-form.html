@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Manage Food | FoodieHub</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #fffaf6;
+            color: #262626;
+        }
+
+        .page {
+            min-height: 100vh;
+            padding: 65px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background:
+                radial-gradient(circle at 5% 10%, #ffe4d6, transparent 30%),
+                radial-gradient(circle at 95% 90%, #fff0d0, transparent 30%);
+        }
+
+        .form-container {
+            width: 100%;
+            max-width: 780px;
+            background: white;
+            padding: 45px;
+            border-radius: 25px;
+            box-shadow: 0 20px 60px rgba(40, 20, 10, .09);
+            animation: fadeUp .7s ease;
+        }
+
+        .top-label {
+            color: #ff6b35;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 3px;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 38px;
+            margin: 12px 0;
+        }
+
+        .subtitle {
+            color: #888;
+            margin-bottom: 35px;
+            line-height: 1.6;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 22px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .full {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        input,
+        textarea,
+        select {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #eee1d9;
+            border-radius: 11px;
+            outline: none;
+            font-family: inherit;
+            font-size: 14px;
+            background: #fffdfb;
+            transition: .3s;
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus {
+            border-color: #ff6b35;
+            box-shadow: 0 0 0 4px rgba(255, 107, 53, .10);
+            background: white;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 110px;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 15px;
+            background: #fff6f0;
+            border-radius: 11px;
+        }
+
+        .checkbox-group input {
+            width: 18px;
+            height: 18px;
+            accent-color: #ff6b35;
+        }
+
+        .checkbox-group label {
+            cursor: pointer;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .btn {
+            border: none;
+            border-radius: 11px;
+            padding: 15px 25px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 800;
+            cursor: pointer;
+            text-decoration: none;
+            text-align: center;
+            transition: .3s;
+        }
+
+        .primary {
+            color: white;
+            background: linear-gradient(120deg, #ff6b35, #ef4925);
+            flex: 1;
+        }
+
+        .primary:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 25px rgba(255, 107, 53, .25);
+        }
+
+        .secondary {
+            background: #f4f1ee;
+            color: #555;
+        }
+
+        .secondary:hover {
+            background: #e9e3df;
+        }
+
+        .hint {
+            color: #999;
+            font-size: 12px;
+            margin-top: 3px;
+        }
+
+        .empty-restaurants {
+            padding: 20px;
+            border-radius: 12px;
+            background: #fff1e9;
+            color: #b94b23;
+            line-height: 1.6;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media(max-width: 600px) {
+            .form-container {
+                padding: 28px 20px;
+            }
+
+            h1 {
+                font-size: 30px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .full {
+                grid-column: auto;
+            }
+
+            .buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<main class="page">
+
+    <div class="form-container">
+
+        <span class="top-label">MENU MANAGEMENT</span>
+
+        <h1 th:text="${food.id == null ? 'Add Delicious Food' : 'Update Food Item'}">
+            Add Delicious Food
+        </h1>
+
+        <p class="subtitle">
+            Add food items to your restaurant menu and let customers discover your dishes.
+        </p>
+
+        <form th:action="@{/owner/food/save}" method="post">
+
+            <input type="hidden"
+                   th:if="${food.id != null}"
+                   name="id"
+                   th:value="${food.id}">
+
+            <input type="hidden"
+                   th:name="${_csrf.parameterName}"
+                   th:value="${_csrf.token}">
+
+            <div class="form-grid">
+
+                <div class="form-group full">
+
+                    <label>Select Restaurant</label>
+
+                    <select name="restaurantId" required>
+
+                        <option value="">Choose your restaurant</option>
+
+                        <option th:each="restaurant : ${restaurants}"
+                                th:value="${restaurant.id}"
+                                th:text="${restaurant.name}"
+                                th:selected="${selectedRestaurantId != null and selectedRestaurantId == restaurant.id}">
+                        </option>
+
+                    </select>
+
+                    <span class="hint">
+                        Select the restaurant where this food item will be available.
+                    </span>
+
+                </div>
+
+                <div class="form-group full">
+
+                    <label>Food Name</label>
+
+                    <input type="text"
+                           name="name"
+                           placeholder="e.g. Paneer Butter Masala"
+                           th:value="${food.name}"
+                           required>
+
+                </div>
+
+                <div class="form-group full">
+
+                    <label>Description</label>
+
+                    <textarea name="description"
+                              placeholder="Describe the ingredients, taste and preparation..."
+                              th:text="${food.description}"
+                              required></textarea>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Price (₹)</label>
+
+                    <input type="number"
+                           name="price"
+                           placeholder="Enter price"
+                           min="0.01"
+                           step="0.01"
+                           th:value="${food.price}"
+                           required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Category</label>
+
+                    <select name="category" required>
+
+                        <option value="">Select category</option>
+
+                        <option value="Starters"
+                                th:selected="${food.category == 'Starters'}">
+                            Starters
+                        </option>
+
+                        <option value="Main Course"
+                                th:selected="${food.category == 'Main Course'}">
+                            Main Course
+                        </option>
+
+                        <option value="Pizza"
+                                th:selected="${food.category == 'Pizza'}">
+                            Pizza
+                        </option>
+
+                        <option value="Burger"
+                                th:selected="${food.category == 'Burger'}">
+                            Burger
+                        </option>
+
+                        <option value="Desserts"
+                                th:selected="${food.category == 'Desserts'}">
+                            Desserts
+                        </option>
+
+                        <option value="Beverages"
+                                th:selected="${food.category == 'Beverages'}">
+                            Beverages
+                        </option>
+
+                        <option value="Other"
+                                th:selected="${food.category == 'Other'}">
+                            Other
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div class="form-group full">
+
+                    <div class="checkbox-group">
+
+                        <input type="checkbox"
+                               id="available"
+                               name="available"
+                               value="true"
+                               th:checked="${food.available}">
+
+                        <label for="available">
+                            This food item is currently available
+                        </label>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="buttons">
+
+                <button type="submit" class="btn primary">
+
+                    <span th:text="${food.id == null ? 'Add Food Item →' : 'Save Changes →'}">
+                        Add Food Item →
+                    </span>
+
+                </button>
+
+                <a th:href="@{/owner/dashboard}" class="btn secondary">
+                    Cancel
+                </a>
+
+            </div>
+
+        </form>
+
+        <div class="empty-restaurants"
+             th:if="${#lists.isEmpty(restaurants)}"
+             style="margin-top: 20px;">
+
+            You haven't added a restaurant yet.
+            Please create a restaurant before adding food items.
+
+        </div>
+
+    </div>
+
+</main>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+</body>
+</html>

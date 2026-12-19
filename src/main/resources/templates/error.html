@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Error | FoodieHub</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+    <style>
+        .error-page {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .error-main {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 35px 0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #fff0e8, #ffe0d2, #fff5ef);
+            overflow: hidden;
+        }
+
+        .error-container {
+            width: 90%;
+            max-width: 650px;
+            padding: 55px 35px;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 28px;
+            box-shadow: 0 20px 60px rgba(130, 65, 35, 0.12);
+            animation: appear 0.8s ease;
+        }
+
+        .error-icon {
+            font-size: 85px;
+            margin-bottom: 15px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .error-code {
+            font-size: 85px;
+            font-weight: 800;
+            color: #ef6b3e;
+            line-height: 1.1;
+        }
+
+        h1 {
+            font-size: 30px;
+            color: #292929;
+            margin: 18px 0 12px;
+        }
+
+        p {
+            color: #777;
+            font-size: 16px;
+            line-height: 1.7;
+            margin-bottom: 30px;
+        }
+
+        .home-btn {
+            display: inline-block;
+            padding: 14px 32px;
+            background: linear-gradient(135deg, #ff784e, #ed512e);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .home-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(237, 81, 46, 0.3);
+        }
+
+        .brand {
+            margin-top: 35px;
+            font-size: 14px;
+            color: #aaa;
+            letter-spacing: 2px;
+            font-weight: 600;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        @keyframes appear {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media(max-width: 500px) {
+            .error-container { padding: 40px 20px; }
+            .error-code { font-size: 65px; }
+            h1 { font-size: 24px; }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="error-page">
+        <main class="error-main">
+            <div class="error-container">
+
+                <div class="error-icon">🍽️</div>
+
+                <div class="error-code"
+                     th:text="${status != null ? status : 'Oops!'}">
+                    404
+                </div>
+
+                <h1>Something Went Wrong!</h1>
+
+                <p>
+                    We couldn't complete your request.
+                    Don't worry, let's get you back to discovering delicious food!
+                </p>
+
+                <a href="/" class="home-btn">Back to Home →</a>
+
+                <div class="brand">FOODIEHUB</div>
+
+            </div>
+        </main>
+        <div th:replace="~{fragments/footer :: footer}"></div>
+    </div>
+</body>
+</html>

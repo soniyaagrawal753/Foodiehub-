@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Management | FoodieHub</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/dashboard.css}">
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+<main class="dashboard-page">
+    <section class="dashboard-header">
+        <div>
+            <p class="eyebrow">Administration</p>
+            <h1>Manage Users</h1>
+            <p>Review accounts and update user roles.</p>
+        </div>
+        <a th:href="@{/admin/dashboard}" class="primary-action">Back to Dashboard</a>
+    </section>
+
+    <div th:if="${param.updated}" class="alert-banner success">User role updated successfully.</div>
+    <div th:if="${param.deleted}" class="alert-banner success">User deleted successfully.</div>
+    <div th:if="${param.error}" class="alert-banner error">
+        <span th:text="${param.error[0] == 'delete' ? 'Cannot delete a user who owns restaurants or has existing orders.' : 'Unable to update user role.'}">
+            Action could not be completed.
+        </span>
+    </div>
+
+    <section class="dashboard-panel" style="margin-top:20px;">
+        <div th:if="${#lists.isEmpty(users)}" class="empty-panel">No users found.</div>
+        <div th:each="user : ${users}" class="user-row">
+            <div>
+                <strong th:text="${user.name}">User Name</strong>
+                <small th:text="${user.email}">email@example.com</small>
+            </div>
+            <form th:action="@{/admin/users/{id}/role(id=${user.id})}" method="post" style="display:flex;gap:10px;align-items:center;">
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                <select name="role" required>
+                    <option th:each="role : ${roles}"
+                            th:value="${role.name()}"
+                            th:text="${role}"
+                            th:selected="${role == user.role}">
+                    </option>
+                </select>
+                <button type="submit" class="primary-action" style="border:none;">Update</button>
+            </form>
+            <form th:action="@{/admin/users/{id}/delete(id=${user.id})}" method="post">
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                <button type="submit" class="danger-action" onclick="return confirm('Delete this user?');">Delete</button>
+            </form>
+        </div>
+    </section>
+</main>
+<div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>

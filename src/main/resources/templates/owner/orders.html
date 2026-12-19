@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Manage Orders | FoodieHub</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #fffaf6;
+            color: #262626;
+        }
+
+        .page {
+            min-height: 100vh;
+            padding: 65px 7%;
+            background:
+                radial-gradient(circle at 5% 10%, #ffe7da, transparent 30%),
+                radial-gradient(circle at 95% 90%, #fff0d0, transparent 30%);
+        }
+
+        .heading {
+            margin-bottom: 35px;
+            animation: fadeUp .7s ease;
+        }
+
+        .heading span {
+            color: #ff6b35;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 3px;
+        }
+
+        .heading h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 43px;
+            margin: 12px 0;
+        }
+
+        .heading p {
+            color: #888;
+        }
+
+        .alert {
+            padding: 15px 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .success {
+            background: #e4f8eb;
+            color: #168443;
+        }
+
+        .error {
+            background: #ffe5e2;
+            color: #c0392b;
+        }
+
+        .top-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            gap: 15px;
+        }
+
+        .top-actions h2 {
+            font-size: 22px;
+        }
+
+        .back-btn {
+            display: inline-block;
+            text-decoration: none;
+            padding: 12px 18px;
+            background: white;
+            color: #ff6b35;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 800;
+            box-shadow: 0 5px 20px rgba(0,0,0,.04);
+            transition: .3s;
+        }
+
+        .back-btn:hover {
+            transform: translateY(-3px);
+        }
+
+        .orders-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+        }
+
+        .order-card {
+            background: white;
+            padding: 28px;
+            border-radius: 20px;
+            box-shadow: 0 12px 35px rgba(40,20,10,.06);
+            transition: .35s;
+            animation: fadeUp .7s ease backwards;
+        }
+
+        .order-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 18px 40px rgba(255,107,53,.12);
+        }
+
+        .order-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid #f2eae5;
+        }
+
+        .order-number {
+            font-weight: 800;
+            font-size: 17px;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 8px 12px;
+            border-radius: 30px;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: .5px;
+            text-transform: uppercase;
+        }
+
+        .PLACED {
+            background: #fff0d4;
+            color: #b7791f;
+        }
+
+        .CONFIRMED {
+            background: #e2edff;
+            color: #2864b4;
+        }
+
+        .PREPARING {
+            background: #f1e6ff;
+            color: #7845a5;
+        }
+
+        .OUT_FOR_DELIVERY {
+            background: #e1f5ff;
+            color: #087ba5;
+        }
+
+        .DELIVERED {
+            background: #e0f6e9;
+            color: #168443;
+        }
+
+        .CANCELLED {
+            background: #ffe5e2;
+            color: #c0392b;
+        }
+
+        .order-info {
+            padding: 20px 0;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .info-item small {
+            display: block;
+            color: #999;
+            font-size: 11px;
+            font-weight: 700;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+        }
+
+        .info-item strong {
+            font-size: 14px;
+            overflow-wrap: anywhere;
+        }
+
+        .amount {
+            color: #ff6b35;
+            font-size: 20px !important;
+        }
+
+        .items {
+            background: #fff8f3;
+            padding: 17px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        .items h4 {
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
+
+        .item-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 8px 0;
+            font-size: 12px;
+            color: #777;
+            border-bottom: 1px solid #f2eae5;
+        }
+
+        .item-row:last-child {
+            border-bottom: none;
+        }
+
+        .update-section {
+            border-top: 1px solid #f2eae5;
+            padding-top: 18px;
+        }
+
+        .update-section label {
+            display: block;
+            font-size: 12px;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .update-form {
+            display: flex;
+            gap: 10px;
+        }
+
+        select {
+            flex: 1;
+            min-width: 0;
+            padding: 12px;
+            border: 1px solid #eee1d9;
+            border-radius: 9px;
+            outline: none;
+            font-family: inherit;
+            background: #fffdfb;
+        }
+
+        select:focus {
+            border-color: #ff6b35;
+        }
+
+        .update-btn {
+            padding: 12px 16px;
+            border: none;
+            border-radius: 9px;
+            background: linear-gradient(120deg, #ff6b35, #ef4925);
+            color: white;
+            font-weight: 800;
+            font-size: 12px;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .update-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 18px rgba(255,107,53,.2);
+        }
+
+        .empty {
+            background: white;
+            padding: 65px 20px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 12px 35px rgba(40,20,10,.05);
+        }
+
+        .empty .emoji {
+            font-size: 55px;
+            margin-bottom: 15px;
+        }
+
+        .empty h2 {
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 10px;
+        }
+
+        .empty p {
+            color: #999;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media(max-width: 900px) {
+            .orders-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width: 550px) {
+            .page {
+                padding: 40px 5%;
+            }
+
+            .heading h1 {
+                font-size: 34px;
+            }
+
+            .top-actions {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .order-card {
+                padding: 20px;
+            }
+
+            .update-form {
+                flex-direction: column;
+            }
+
+            .update-btn {
+                padding: 14px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<main class="page">
+
+    <div class="heading">
+
+        <span>ORDER MANAGEMENT</span>
+
+        <h1>Customer Orders</h1>
+
+        <p>Track incoming orders and manage their preparation and delivery status.</p>
+
+    </div>
+
+    <div th:if="${param.updated}" class="alert success">
+        Order status updated successfully!
+    </div>
+
+    <div th:if="${param.error}" class="alert error">
+        Unable to update order status. Please check the allowed status transition.
+    </div>
+
+    <div class="top-actions">
+
+        <h2>All Orders</h2>
+
+        <a th:href="@{/owner/dashboard}" class="back-btn">
+            ← Back to Dashboard
+        </a>
+
+    </div>
+
+    <div th:if="${#lists.isEmpty(orders)}" class="empty">
+
+        <div class="emoji">📦</div>
+
+        <h2>No Orders Yet</h2>
+
+        <p>Customer orders will appear here when someone places an order.</p>
+
+    </div>
+
+    <section class="orders-grid"
+             th:if="${not #lists.isEmpty(orders)}">
+
+        <article class="order-card"
+                 th:each="order : ${orders}">
+
+            <div class="order-top">
+
+                <div class="order-number">
+
+                    Order #
+                    <span th:text="${order.id}">1</span>
+
+                </div>
+
+                <span class="status"
+                      th:classappend="${order.status.name()}"
+                      th:text="${order.status}">
+                    PLACED
+                </span>
+
+            </div>
+
+            <div class="order-info">
+
+                <div class="info-item">
+
+                    <small>Customer</small>
+
+                    <strong th:text="${order.user.name}">
+                        Customer Name
+                    </strong>
+
+                </div>
+
+                <div class="info-item">
+
+                    <small>Restaurant</small>
+
+                    <strong th:text="${order.restaurant.name}">
+                        Restaurant Name
+                    </strong>
+
+                </div>
+
+                <div class="info-item">
+
+                    <small>Order Date</small>
+
+                    <strong th:text="${#temporals.format(order.orderDate, 'dd MMM yyyy, hh:mm a')}">
+                        09 Dec 2026
+                    </strong>
+
+                </div>
+
+                <div class="info-item">
+
+                    <small>Total Amount</small>
+
+                    <strong class="amount">
+                        ₹<span th:text="${order.totalAmount}">500</span>
+                    </strong>
+                    <div style="font-size:11px;font-weight:700;color:#777;margin-top:3px;"
+                         th:text="${(order.paymentMethod != null and order.paymentMethod.name() == 'ONLINE' ? 'Online' : 'COD') + ' · ' + (order.paymentStatus != null ? order.paymentStatus : 'PENDING')}">
+                        COD · PENDING
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="items">
+
+                <h4>🍽️ Ordered Items</h4>
+
+                <div class="item-row"
+                     th:each="item : ${order.items}">
+
+                    <span th:text="${item.food.name}">
+                        Food Name
+                    </span>
+
+                    <span>
+                        <span th:text="${item.quantity}">2</span>
+                        × ₹<span th:text="${item.price}">200</span>
+                    </span>
+
+                </div>
+
+            </div>
+
+            <div class="update-section">
+
+                <label>Update Order Status</label>
+
+                <form class="update-form"
+                      th:action="@{/owner/orders/{id}/status(id=${order.id})}"
+                      method="post">
+
+                    <input type="hidden"
+                           th:name="${_csrf.parameterName}"
+                           th:value="${_csrf.token}">
+
+                    <select name="status" required>
+
+                        <option value="">Select new status</option>
+
+                        <option value="CONFIRMED"
+                                th:if="${order.status.name() == 'PLACED'}">
+                            Confirm Order
+                        </option>
+
+                        <option value="CANCELLED"
+                                th:if="${order.status.name() == 'PLACED' or order.status.name() == 'CONFIRMED'}">
+                            Cancel Order
+                        </option>
+
+                        <option value="PREPARING"
+                                th:if="${order.status.name() == 'CONFIRMED'}">
+                            Start Preparing
+                        </option>
+
+                        <option value="OUT_FOR_DELIVERY"
+                                th:if="${order.status.name() == 'PREPARING'}">
+                            Out for Delivery
+                        </option>
+
+                        <option value="DELIVERED"
+                                th:if="${order.status.name() == 'OUT_FOR_DELIVERY'}">
+                            Mark Delivered
+                        </option>
+
+                    </select>
+
+                    <button type="submit" class="update-btn">
+                        Update Status
+                    </button>
+
+                </form>
+
+            </div>
+
+        </article>
+
+    </section>
+
+</main>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+</body>
+</html>
